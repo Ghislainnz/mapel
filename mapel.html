@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mata Pelajaran</title>
+  <style>
+    body{
+      font-family: Arial, sans-serif;
+      background: #020617;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+    .card{
+      background: rgba(255,255,255,0.08);
+      padding: 30px;
+      border-radius: 16px;
+      width: 420px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    }
+    h1{
+      font-size: 22px;
+      margin: 0 0 10px;
+      text-align: center;
+    }
+    h2{
+      font-size: 18px;
+      margin: 0 0 20px;
+      text-align: center;
+      opacity: 0.9;
+    }
+    ul{
+      padding-left: 20px;
+      margin: 0;
+      line-height: 1.9;
+      font-size: 16px;
+    }
+    .btn-back{
+      margin-top: 25px;
+      width: 100%;
+      padding: 14px;
+      font-size: 16px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      background: #a78bfa;
+      font-weight: bold;
+    }
+    .btn-back:hover{
+      opacity: 0.9;
+    }
+    .warn{
+      text-align: center;
+      font-size: 14px;
+      opacity: 0.8;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>📖 Mata Pelajaran</h1>
+    <h2 id="judulKelas">Kelas -</h2>
+
+    <ul id="listMapel"></ul>
+
+    <button class="btn-back" onclick="kembali()">⬅ Kembali</button>
+    <div class="warn" id="warnText"></div>
+  </div>
+
+  <script>
+    // database mapel sesuai kelas
+    const mapelPerKelas = {
+      tkj: ["Agama", "TJKN", "Bahasa Inggris"],
+      tkro: ["Bahasa Jawa", "IPS", "IPA"],
+      tptup: ["IPA", "Seni Budaya", "Matematika"],
+      tataboga: ["Matematika", "IPA", "Kreatif"]
+    };
+
+    // ambil parameter kelas dari URL
+    const params = new URLSearchParams(window.location.search);
+    const kelas = params.get("kelas");
+
+    const judulKelas = document.getElementById("judulKelas");
+    const listMapel = document.getElementById("listMapel");
+    const warnText = document.getElementById("warnText");
+
+    function tampilkanMapel() {
+      if (!kelas || !mapelPerKelas[kelas]) {
+        judulKelas.textContent = "Kelas tidak ditemukan";
+        warnText.textContent = "Silakan kembali dan pilih kelas yang benar.";
+        return;
+      }
+
+      // ubah judul jadi format rapi
+      const namaKelas = kelas.toUpperCase();
+      judulKelas.textContent = "Kelas " + namaKelas;
+
+      // isi list mapel
+      mapelPerKelas[kelas].forEach((mapel) => {
+        const li = document.createElement("li");
+        li.textContent = mapel;
+        listMapel.appendChild(li);
+      });
+    }
+
+    function kembali() {
+      window.location.href = "index.html";
+    }
+
+    tampilkanMapel();
+  </script>
+
+</body>
+</html>
